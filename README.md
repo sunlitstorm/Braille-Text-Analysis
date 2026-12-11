@@ -68,6 +68,14 @@ Braille-Text-Analysis/
 | `main.py` | Provides the command-line interface. |
 | `tests/` | Verifies translation and rendering behavior. |
 
+### Technical Documentation
+
+- [Python API Reference](docs/API_REFERENCE.md): Functions, parameters, return types, data structures, and error behavior.
+- [Architecture](docs/ARCHITECTURE.md): Module responsibilities and system design.
+- [Translation Rules](docs/TRANSLATION_RULES.md): Supported characters, numbers, punctuation, and contractions.
+- [Benchmarks](docs/BENCHMARKS.md): Benchmark methodology and measured performance.
+- [Web Prototype](docs/WEB_PROTOTYPE.md): Browser implementation, setup, and limitations.
+
 ## Getting Started
 
 ### Requirements
