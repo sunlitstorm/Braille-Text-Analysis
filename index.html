@@ -1,20 +1,89 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Braille Translator</title>
-    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Translate text into Braille using an accessible Python-powered tool.">
+    <title>Braille Studio</title>
+    <link rel="stylesheet" href="/style.css">
 </head>
 <body>
+    <header class="navbar">
+        <a href="/" class="brand">
+            <span class="brand-symbol" aria-hidden="true">⠃</span>
+            <span class="brand-name">braille<span>.</span></span>
+        </a>
+        <span class="powered"><span class="status-dot"></span> Python engine</span>
+    </header>
 
-    <h1>Braille Text Translator</h1>
+    <main class="container">
+        <section class="intro">
+            <p class="eyebrow">AN ACCESSIBLE TRANSLATION TOOL</p>
+            <h1>Text to <span>Braille.</span></h1>
+            <p class="intro-copy">
+                Enter your text and see its Braille representation, one cell at a time.
+            </p>
+        </section>
 
-    <textarea id="inputText" placeholder="Enter text"></textarea>
+        <section class="workspace">
+            <div class="input-section">
+                <div class="section-top">
+                    <label for="inputText">Your text</label>
+                    <button id="clearButton" class="clear-button" type="button">Clear</button>
+                </div>
 
-    <button onclick="translateText()">Translate</button>
+                <textarea
+                    id="inputText"
+                    placeholder="Type or paste something here..."
+                    spellcheck="false"
+                ></textarea>
 
-    <div id="output"></div>
+                <div class="input-meta">
+                    <span id="characterCount">0 characters</span>
+                    <span>⌘ / Ctrl + Enter to translate</span>
+                </div>
 
-    <script src="script.js"></script>
+                <button id="translateButton" class="translate-button" type="button">
+                    <span id="buttonText">Translate to Braille</span>
+                    <span aria-hidden="true">↗</span>
+                </button>
+            </div>
 
+            <div class="output-section">
+                <div class="section-top">
+                    <div>
+                        <p class="output-label">YOUR RESULT</p>
+                        <h2>Braille output</h2>
+                    </div>
+                    <button id="copyButton" class="copy-button" type="button" disabled>
+                        Copy ⧉
+                    </button>
+                </div>
+
+                <div
+                    id="output"
+                    class="output-panel"
+                    tabindex="0"
+                    aria-live="polite"
+                    aria-atomic="true"
+                >
+                    <p class="empty-state">Your Braille cells will appear here.</p>
+                </div>
+
+                <div class="output-meta">
+                    <span id="outputStatus">Waiting for input</span>
+                    <span id="cellCount">0 cells</span>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <span>Made to make Braille more accessible.</span>
+            <span>Python · Flask</span>
+        </footer>
+    </main>
+
+    <script src="/script.js"></script>
 </body>
 </html>
