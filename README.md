@@ -1,67 +1,163 @@
-# Braille Accessibility System
+# Braille Text Analysis
 
-An accessibility-focused project exploring how written language can be represented and experienced through multiple modalities: visual Braille, structured encoding, and audio output.
+A rule-based English-to-Braille translation system built with Python, with an accompanying HTML, CSS, and JavaScript web prototype.
 
-The project began as a rule-based Braille translation engine in Python and evolved into a web-based interactive system with real-time Braille visualization and text-to-speech functionality.
-
----
+The project explores how written language can be transformed into Braille through structured character mappings, numeric indicators, punctuation handling, and whole-word contractions.
 
 ## Overview
 
-This project investigates how natural language can be transformed into alternative accessible formats. It combines algorithmic text processing with interactive user interfaces to support multiple ways of engaging with written content.
+Braille Text Analysis converts supported English text into six-dot Braille representations. The Python implementation separates translation rules, mapping definitions, and output rendering into independent modules.
 
-The system is designed around three layers:
-
-- A core Braille translation engine (Python)
-- A web-based interactive prototype (HTML/CSS/JavaScript)
-- A final integrated accessibility interface (portfolio implementation)
-
----
+The project also includes an early browser-based prototype that demonstrates character-to-Braille conversion.
 
 ## Features
 
-### Braille Translation Engine (Python)
-- Rule-based encoding system mapping English text to Braille
-- Support for:
-  - Letters (a–z)
-  - Numbers with number sign handling
-  - Punctuation
-  - Common contractions (Grade 1 / partial Grade 2 support)
-- Preprocessing pipeline for handling numeric sequences
-- Text-based Braille output formatting
-- Turtle graphics visualization of Braille cells
+### Python Translation Engine
 
----
+- Converts lowercase and uppercase English letters into six-dot Braille cells.
+- Encodes numbers using the Braille number sign.
+- Supports numeric sequences containing commas and decimal points.
+- Translates supported punctuation marks.
+- Recognizes a defined set of whole-word Braille contractions.
+- Handles leading and trailing punctuation around supported contractions.
+- Normalizes consecutive whitespace into word boundaries.
+- Raises errors for unsupported characters and invalid input types.
 
-### Web Prototype (HTML / CSS / JavaScript)
-- Real-time Braille toggle system
-- DOM-based text transformation
-- Interactive UI for switching between English and Braille views
-- Early exploration of accessibility-focused interface design
+### Braille Rendering
 
----
+The renderer converts six-dot cell representations into three rows of printable Braille dots.
 
-### Portfolio Integration
-- Braille view toggle embedded in personal portfolio website
-- Text-to-speech functionality using the browser Speech Synthesis API
-- Selectable text reading for user-controlled accessibility
-- Multi-modal interaction (visual + auditory + structural)
+Each cell is represented internally by an immutable six-element tuple corresponding to Braille dots 1 through 6.
 
----
+### Web Prototype
 
-## Tech Stack
+The repository includes an HTML, CSS, and JavaScript prototype with:
 
-**Python**
-- Core logic and translation engine
-- Turtle graphics for visualization
+- Text input for English characters.
+- Character-to-Braille conversion.
+- Unicode Braille output.
+- A simple browser-based interface.
 
-**Frontend**
+The browser prototype currently uses its own character mappings and does not yet implement all the translation rules available in Python.
+
+## Project Structure
+
+```text
+Braille-Text-Analysis/
+├── braille/
+│   ├── __init__.py
+│   ├── mappings.py
+│   ├── translator.py
+│   └── renderer.py
+├── tests/
+│   └── test_translator.py
+├── main.py
+├── index.html
+├── script.js
+├── style.css
+└── README.md
+```
+
+### Architecture
+
+| Module | Responsibility |
+|---|---|
+| `mappings.py` | Defines Braille cells, letters, numbers, punctuation, and contractions. |
+| `translator.py` | Applies translation rules and produces a sequence of Braille cells. |
+| `renderer.py` | Formats Braille cells into printable three-row output. |
+| `main.py` | Provides the command-line interface. |
+| `tests/` | Verifies translation and rendering behavior. |
+
+## Getting Started
+
+### Requirements
+
+- Python 3.10 or newer.
+- Git (for cloning the repository).
+
+The Python implementation uses the standard library and does not require third-party packages.
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/sunlitstorm/Braille-Text-Analysis.git
+```
+
+Navigate into the project:
+
+```bash
+cd Braille-Text-Analysis
+```
+
+### Run the Python Translator
+
+```bash
+python3 main.py
+```
+
+Enter text when prompted.
+
+Example:
+
+```text
+Enter text to translate: Hello, I have 123 books!
+
+Braille translation:
+```
+
+The program displays the translated text as three rows of Braille dot patterns.
+
+### Run the Tests
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+The test suite covers character translation, numbers, punctuation, contractions, whitespace handling, input validation, and rendering.
+
+## Translation Scope
+
+This project implements a defined subset of English Braille rules inspired by Unified English Braille (UEB).
+
+It currently supports:
+
+- The English alphabet.
+- Numeric indicators and digit sequences.
+- Selected punctuation.
+- A limited set of whole-word contractions.
+
+It is not a complete UEB translator. Advanced contraction rules, capitalization indicators, passage-level formatting, and broader contextual translation rules are outside the current implementation.
+
+## Technology Stack
+
+**Backend / Core Logic**
+- Python
+- Python `unittest`
+
+**Frontend Prototype**
 - HTML
 - CSS
-- JavaScript (DOM manipulation, event handling)
+- JavaScript
 
-**Web APIs**
-- SpeechSynthesis API (text-to-speech)
+**Version Control**
+- Git
+- GitHub
 
----
+## Future Development
 
+Planned improvements include:
+
+- Expanded UEB translation support.
+- Capitalization indicators and contextual translation rules.
+- Improved Unicode Braille rendering.
+- Consistent translation behavior between Python and JavaScript.
+- A more accessible and interactive browser interface.
+- Automated testing through GitHub Actions.
+
+## Author
+
+**Grace Sibusiso Ndlovu**
+
+[GitHub Profile](https://github.com/sunlitstorm)
