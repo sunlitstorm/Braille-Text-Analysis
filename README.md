@@ -6,6 +6,10 @@ A rule-based English-to-Braille translation system built with Python, with a Fla
 
 The project explores how written language can be transformed into Braille through structured character mappings, numeric indicators, punctuation handling, and whole-word contractions.
 
+## Web Application Preview
+
+![Braille Text Analysis web application](screenshots/braille-web-app.png)
+
 ## Overview
 
 Braille Text Analysis converts supported English text into six-dot Braille representations. The Python implementation separates translation rules, mapping definitions, and output rendering into independent modules.
