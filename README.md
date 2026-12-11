@@ -99,12 +99,15 @@ python3 main.py
 
 Enter text when prompted.
 
-Example:
+
+## Example
+
+Running `python3 main.py` with the input `Hello world!` produces:
 
 ```text
-Enter text to translate: Hello, I have 123 books!
-
-Braille translation:
+○ ●○ ●○ ●○ ●○  ○● ●○ ●○ ●○ ●● ○○
+●● ○● ●○ ●○ ○●  ●● ○● ●● ●○ ○● ●●
+○○ ○○ ●○ ●○ ●○  ○● ●○ ●○ ●○ ○○ ●○
 ```
 
 The program displays the translated text as three rows of Braille dot patterns.
