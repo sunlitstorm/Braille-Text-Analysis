@@ -148,6 +148,37 @@ It is not a complete UEB translator. Advanced contraction rules, capitalization 
 - Git
 - GitHub
 
+
+
+## Running the Web Prototype
+
+The repository includes a browser-based Braille translator built with HTML, CSS, and JavaScript.
+
+No installation or additional dependencies are required.
+
+### Option 1: Open in a browser
+
+1. Clone the repository.
+2. Navigate to the project directory.
+3. Open `index.html` in your browser.
+
+On macOS, you can also run:
+
+```bash
+open index.html
+```
+
+### Option 2: Use Visual Studio Code
+
+1. Open the repository in VS Code.
+2. Install the Live Server extension.
+3. Right-click `index.html`.
+4. Select **Open with Live Server**.
+
+Enter text into the input area and select **Translate** to view the Braille output.
+
+For implementation details and supported features, see [Web Prototype Documentation](docs/WEB_PROTOTYPE.md).
+
 ## Future Development
 
 Planned improvements include:
