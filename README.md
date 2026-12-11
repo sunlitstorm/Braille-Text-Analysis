@@ -1,6 +1,8 @@
 # Braille Text Analysis
 
-A rule-based English-to-Braille translation system built with Python, with an accompanying HTML, CSS, and JavaScript web prototype.
+[![Tests](https://github.com/sunlitstorm/Braille-Text-Analysis/actions/workflows/tests.yml/badge.svg)](https://github.com/sunlitstorm/Braille-Text-Analysis/actions/workflows/tests.yml)
+
+A rule-based English-to-Braille translation system built with Python, with a Flask-powered web interface.
 
 The project explores how written language can be transformed into Braille through structured character mappings, numeric indicators, punctuation handling, and whole-word contractions.
 
@@ -8,7 +10,7 @@ The project explores how written language can be transformed into Braille throug
 
 Braille Text Analysis converts supported English text into six-dot Braille representations. The Python implementation separates translation rules, mapping definitions, and output rendering into independent modules.
 
-The project also includes an early browser-based prototype that demonstrates character-to-Braille conversion.
+A Flask API connects the translation engine to a browser-based interface, allowing users to enter text and explore its Braille representation visually.
 
 ## Features
 
@@ -25,36 +27,49 @@ The project also includes an early browser-based prototype that demonstrates cha
 
 ### Braille Rendering
 
-The renderer converts six-dot cell representations into three rows of printable Braille dots.
+- Represents each Braille cell as an immutable six-element tuple.
+- Converts cells into three rows of printable Braille dots.
+- Preserves word boundaries between translated cells.
 
-Each cell is represented internally by an immutable six-element tuple corresponding to Braille dots 1 through 6.
+### Web Application
 
-### Web Prototype
-
-The repository includes an HTML, CSS, and JavaScript prototype with:
-
-- Text input for English characters.
-- Character-to-Braille conversion.
+- Flask-powered backend connected to the Python translation engine.
+- Text input and character counting.
+- Visual six-dot Braille cell rendering.
 - Unicode Braille output.
-- A simple browser-based interface.
-
-The browser prototype currently uses its own character mappings and does not yet implement all the translation rules available in Python.
+- Copy and clear functionality.
+- Responsive interface with a cream and brown visual theme.
+- API error handling for unsupported input.
 
 ## Project Structure
 
 ```text
 Braille-Text-Analysis/
+├── .github/
+│   └── workflows/
+│       └── tests.yml
 ├── braille/
 │   ├── __init__.py
 │   ├── mappings.py
 │   ├── translator.py
 │   └── renderer.py
+├── benchmarks/
+│   ├── __init__.py
+│   └── benchmark_translation.py
+├── docs/
+│   ├── API_REFERENCE.md
+│   ├── ARCHITECTURE.md
+│   ├── BENCHMARKS.md
+│   ├── TRANSLATION_RULES.md
+│   └── WEB_PROTOTYPE.md
 ├── tests/
 │   └── test_translator.py
+├── app.py
 ├── main.py
 ├── index.html
 ├── script.js
 ├── style.css
+├── requirements.txt
 └── README.md
 ```
 
@@ -66,7 +81,13 @@ Braille-Text-Analysis/
 | `translator.py` | Applies translation rules and produces a sequence of Braille cells. |
 | `renderer.py` | Formats Braille cells into printable three-row output. |
 | `main.py` | Provides the command-line interface. |
+| `app.py` | Runs the Flask application and exposes the translation API. |
+| `index.html` | Defines the web interface structure. |
+| `style.css` | Handles layout, styling, and responsive design. |
+| `script.js` | Sends translation requests, renders Braille cells, and handles interface interactions. |
 | `tests/` | Verifies translation and rendering behavior. |
+| `benchmarks/` | Contains translation performance benchmarks. |
+| `.github/workflows/` | Runs automated tests through GitHub Actions. |
 
 ### Technical Documentation
 
@@ -74,16 +95,15 @@ Braille-Text-Analysis/
 - [Architecture](docs/ARCHITECTURE.md): Module responsibilities and system design.
 - [Translation Rules](docs/TRANSLATION_RULES.md): Supported characters, numbers, punctuation, and contractions.
 - [Benchmarks](docs/BENCHMARKS.md): Benchmark methodology and measured performance.
-- [Web Prototype](docs/WEB_PROTOTYPE.md): Browser implementation, setup, and limitations.
+- [Web Prototype](docs/WEB_PROTOTYPE.md): Browser implementation, API setup, and limitations.
 
 ## Getting Started
 
 ### Requirements
 
 - Python 3.10 or newer.
-- Git (for cloning the repository).
-
-The Python implementation uses the standard library and does not require third-party packages.
+- Git.
+- Flask (for the web application).
 
 ### Installation
 
@@ -107,6 +127,41 @@ python3 main.py
 
 Enter text when prompted.
 
+### Run the Tests
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+The test suite covers character translation, numbers, punctuation, contractions, whitespace handling, input validation, and rendering.
+
+## Running the Web Application
+
+Install the dependencies:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Start the Flask application:
+
+```bash
+python app.py
+```
+
+Open the application in your browser:
+
+```text
+http://127.0.0.1:5000
+```
+
+The Flask API accepts text through `POST /api/translate` and returns the translated Braille cells as structured JSON data.
+
+The browser interface uses the API response to render the six-dot cells and Unicode Braille output. Translation rules remain centralized in the Python engine.
+
+For more implementation details, see [Web Prototype Documentation](docs/WEB_PROTOTYPE.md).
 
 ## Example
 
@@ -119,14 +174,6 @@ Running `python3 main.py` with the input `Hello world!` produces:
 ```
 
 The program displays the translated text as three rows of Braille dot patterns.
-
-### Run the Tests
-
-```bash
-python3 -m unittest discover -s tests -v
-```
-
-The test suite covers character translation, numbers, punctuation, contractions, whitespace handling, input validation, and rendering.
 
 ## Translation Scope
 
@@ -143,60 +190,31 @@ It is not a complete UEB translator. Advanced contraction rules, capitalization 
 
 ## Technology Stack
 
-**Backend / Core Logic**
+**Backend and Core Logic**
 - Python
+- Flask
 - Python `unittest`
 
-**Frontend Prototype**
+**Frontend**
 - HTML
 - CSS
 - JavaScript
 
-**Version Control**
+**Testing and Development**
+- GitHub Actions
 - Git
 - GitHub
 
-
-
-## Running the Web Prototype
-
-The repository includes a browser-based Braille translator built with HTML, CSS, and JavaScript.
-
-No installation or additional dependencies are required.
-
-### Option 1: Open in a browser
-
-1. Clone the repository.
-2. Navigate to the project directory.
-3. Open `index.html` in your browser.
-
-On macOS, you can also run:
-
-```bash
-open index.html
-```
-
-### Option 2: Use Visual Studio Code
-
-1. Open the repository in VS Code.
-2. Install the Live Server extension.
-3. Right-click `index.html`.
-4. Select **Open with Live Server**.
-
-Enter text into the input area and select **Translate** to view the Braille output.
-
-For implementation details and supported features, see [Web Prototype Documentation](docs/WEB_PROTOTYPE.md).
-
 ## Future Development
 
-Planned improvements include:
-
-- Expanded UEB translation support.
-- Capitalization indicators and contextual translation rules.
-- Improved Unicode Braille rendering.
-- Consistent translation behavior between Python and JavaScript.
-- A more accessible and interactive browser interface.
-- Automated testing through GitHub Actions.
+- [ ] Expand UEB translation support.
+- [ ] Implement capitalization indicators and contextual translation rules.
+- [ ] Improve Unicode Braille rendering.
+- [ ] Add more interactive Braille exploration features.
+- [ ] Expand automated test coverage.
+- [x] Connect the web interface to the Python translation engine.
+- [x] Implement a Flask API.
+- [x] Set up automated testing through GitHub Actions.
 
 ## Author
 
